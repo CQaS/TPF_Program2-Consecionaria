@@ -1,3 +1,4 @@
+# __eq__ + __str__ indentado para endpoint 1 página 2 PDF
 class Concesionaria:
 
     def __init__(self, numero_id, nombre):
@@ -45,3 +46,15 @@ class Concesionaria:
 
     def obtener_vehiculos(self):
         return self.__vehiculos
+
+    def __eq__(self, other):
+        return isinstance(other, Concesionaria) and self.__numero_id == other.__numero_id
+
+    def __str__(self):
+        return (
+            f"Concesionaria[{self.obtener_numero_id()} - {self.obtener_nombre()}]\n"
+            f"  Clientes: {len(self.obtener_clientes())}\n"
+            f"  Sucursales: {len(self.obtener_sucursales())}\n"
+            f"  Vehículos: {len(self.obtener_vehiculos())}\n"
+            + "\n".join(f"    • {s}" for s in self.obtener_sucursales())
+        )

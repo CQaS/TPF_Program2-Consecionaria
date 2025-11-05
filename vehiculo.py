@@ -1,3 +1,4 @@
+# __eq__ en clase abstracta Vehiculo página 3 PDF
 import abc
 
 
@@ -54,3 +55,8 @@ class Vehiculo(abc.ABC):
     @abc.abstractmethod
     def __str__(self):
         pass
+
+    def __eq__(self, otro):
+        if isinstance(otro, Vehiculo):
+            return self.__numero_id == otro.obtener_numero_id()
+        return False
